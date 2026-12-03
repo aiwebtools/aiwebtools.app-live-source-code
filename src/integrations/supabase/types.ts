@@ -26,6 +26,7 @@ export type Database = {
           summary: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           html: string
@@ -65,6 +66,7 @@ export type Database = {
           user_agent: string | null
           user_message: string
         }
+        ComputedFields: never
         Insert: {
           assistant_reply?: string | null
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           http_status?: number | null
@@ -134,6 +137,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           ai_reason?: string | null
           ai_score?: number | null
@@ -173,6 +177,7 @@ export type Database = {
           unsubscribe_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confirmed?: boolean
           created_at?: string
@@ -220,6 +225,7 @@ export type Database = {
           url: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           column_number?: number | null
           component_stack?: string | null
@@ -260,6 +266,7 @@ export type Database = {
           system_prompt: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           app_slug: string
           system_prompt: string
@@ -299,6 +306,7 @@ export type Database = {
           updated_at: string
           voice: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -356,6 +364,7 @@ export type Database = {
           user_id: string | null
           user_message: string | null
         }
+        ComputedFields: never
         Insert: {
           app_slug: string
           assistant_reply?: string | null
@@ -403,6 +412,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           app_slug: string
           created_at?: string
@@ -428,6 +438,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           app_slug: string
           created_at?: string
@@ -451,6 +462,7 @@ export type Database = {
           updated_at: string
           usage_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           guest_key: string
@@ -478,6 +490,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -511,6 +524,7 @@ export type Database = {
           usage_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           message_count?: number
           updated_at?: string
@@ -540,6 +554,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           consecutive_failures?: number
           created_at?: string
@@ -580,6 +595,7 @@ export type Database = {
           pref_weekly_digest: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -608,6 +624,7 @@ export type Database = {
           last_seen_at: string
           query: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hit_count?: number
@@ -641,6 +658,7 @@ export type Database = {
           service_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           appointment_start?: string | null
           calendar_event_id?: string | null
@@ -691,6 +709,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           bot_slug?: string | null
           created_at?: string
@@ -735,6 +754,7 @@ export type Database = {
           tool_title: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -768,6 +788,7 @@ export type Database = {
           updated_at: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           clicks?: number
           popularity?: number
@@ -798,6 +819,7 @@ export type Database = {
           tool_slug: string
           tool_title: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           avatar_seed?: string
@@ -846,6 +868,7 @@ export type Database = {
           url: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           ai_safety_reason?: string | null
@@ -901,6 +924,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -933,6 +957,7 @@ export type Database = {
           url: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_safety_score?: number | null
           ai_safety_verdict?: string | null
@@ -968,7 +993,7 @@ export type Database = {
     }
     Functions: {
       get_tool_popularity_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_load_time_ms: number
           last_interaction: string
