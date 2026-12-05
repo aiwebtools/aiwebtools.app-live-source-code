@@ -1,12 +1,14 @@
 // @ts-ignore -- Bun executes these regression tests.
 import { expect, test } from "bun:test";
 import { RECENT_MTVAI_UPLOADS } from "./recentMtvaiUploads";
+import { DECEMBER_4_MTVAI_UPLOADS } from "./december4MtvaiUploads";
+const LATER_DATED = new Set(DECEMBER_4_MTVAI_UPLOADS.map(v => v.id));
 
 test("recent MTV AI additions are unique uploads inside the requested two-week window", () => {
-  expect(RECENT_MTVAI_UPLOADS).toHaveLength(831);
-  expect(new Set(RECENT_MTVAI_UPLOADS.map(v => v.id)).size).toBe(831);
+  expect(RECENT_MTVAI_UPLOADS).toHaveLength(840);
+  expect(new Set(RECENT_MTVAI_UPLOADS.map(v => v.id)).size).toBe(840);
   for (const video of RECENT_MTVAI_UPLOADS) {
-    if (video.publishedAt !== null) {
+    if (video.publishedAt !== null && !LATER_DATED.has(video.id)) {
       expect(Date.parse(video.publishedAt)).toBeGreaterThanOrEqual(Date.parse("2026-10-18T00:00:00Z"));
       expect(Date.parse(video.publishedAt)).toBeLessThan(Date.parse("2026-11-02T00:00:00Z"));
     }

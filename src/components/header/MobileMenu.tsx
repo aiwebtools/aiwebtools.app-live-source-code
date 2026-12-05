@@ -23,6 +23,7 @@ import GlobalSearchBar, { prefetchGlobalSearchBar } from "@/components/LazyGloba
 import JoinEmailListButton from "@/components/JoinEmailListButton";
 import DownloadLibraryButton from "@/components/DownloadLibraryButton";
 import LocalModelsAccordion from "@/components/LocalModelsAccordion";
+import LibraryOfBastiansButton from "@/components/LibraryOfBastiansButton";
 import BotSuiteMenuSection from "./BotSuiteMenuSection";
 import SocialsMenuItem from "./SocialsMenuItem";
 import ServicesMenuItem from './ServicesMenuItem';
@@ -657,6 +658,9 @@ const MobileMenu = () => {
                   <X className="w-4 h-4" />
                 </Button>
               </div>
+
+              {/* Library of Bastians - very bottom of the menu */}
+              <LibraryOfBastiansButton onNavigate={closeMenu} className="mt-3" />
               </>
             </div>
           </DropdownMenuContent>

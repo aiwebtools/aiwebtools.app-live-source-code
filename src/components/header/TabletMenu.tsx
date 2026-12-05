@@ -23,6 +23,7 @@ import Logo from "./Logo";
 import { useRecentlyVisitedTools } from "@/hooks/useRecentlyVisitedTools";
 import DownloadLibraryButton from "@/components/DownloadLibraryButton";
 import LocalModelsAccordion from "@/components/LocalModelsAccordion";
+import LibraryOfBastiansButton from "@/components/LibraryOfBastiansButton";
 import BotSuiteMenuSection from "./BotSuiteMenuSection";
 import SocialsMenuItem from "./SocialsMenuItem";
 import ServicesMenuItem from './ServicesMenuItem';
@@ -343,6 +344,9 @@ const TabletMenu = () => {
                   <span>⚖️</span>
                   <span>AI HUMAN BILL OF RIGHTS</span>
                 </DropdownMenuItem>
+
+                {/* Library of Bastians - very bottom of the menu */}
+                <LibraryOfBastiansButton onNavigate={() => setIsMenuOpen(false)} className="mt-2" />
               </div>
             </div>
           </DropdownMenuContent>

@@ -1,5 +1,10 @@
 # Roadmap
 
+## December 5 channel additions and Library of Bastians — do not publish
+- [x] Full channel audit (661 Videos / 471 Shorts): nine missing music uploads added to the shared music catalog; no new audiobooks. 42 catalog checks pass; music page lists and loads the new videos.
+- [ ] Left out pending Master's ruling: untitled Shorts 94qn8zWMyOo ("December 4, 2026") and mvwQkGmC9qM ("December 2, 2026"), plus Hng_A12fYH4 (movie moment) and 3_jsSNXHcts (commentary) — not verifiable as music.
+- [ ] Library of Bastians button is built for all three menus (very bottom) and the footer but hidden until Master supplies the exact address; set `url` in src/data/libraryOfBastians.ts, then check phone and desktop.
+
 ## November 24 music and audiobook separation — do not publish
 - [x] November 26 follow-up: fully expanded both channel tabs (657 Videos / 467 Shorts) and checked the official latest-upload feed; all 1,124 public uploads already have source records, with no newer upload after November 23 and no missing music or audiobook IDs to add.
 - [x] Audit the complete public YouTube Videos and Shorts listings; preserve four existing music records not currently public rather than deleting them.
