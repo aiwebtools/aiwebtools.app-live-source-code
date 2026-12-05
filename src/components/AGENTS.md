@@ -2,3 +2,4 @@
 - Keep the global header in normal document flow on embedded studio pages; compact reserved branding prevents navigation from occluding official actions while scrolling.
 - Present screenplay archive rooms through one canonical visible edition in shared family menus; retain every original room and instruction link in the catalog.
 - Keep entry policy in entryExperience and mount optional music independently of routes after the static loader exits; a PIN or player failure must not prevent page loading.
+- Render the Library of Bastians link only through `LibraryOfBastiansButton` and its data file in every menu and the footer; one source keeps the destination and Book Writer GPT sponsorship from drifting, and an unset address hides it rather than guessing.
