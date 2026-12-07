@@ -1,5 +1,12 @@
 # Roadmap
 
+## December 7 new songs, phone chat fit and sign-in outage — do not publish
+- [x] Channel audit 666 Videos / 482 Shorts: five new songs added to the shared music source (763 music, 44 audiobooks, none missing); two podcast episodes (n75wjcYTcJo, kSHw45EXJ84) stay out of music. 49 catalog checks pass.
+- [x] Phone chat room: one-line identity bar, compact two-row tools and shorter message box; checked at 443x695 and 360x640 on the empty room only.
+- [x] Google sign-in shows an in-page notice instead of the raw white error page when the account service is paused.
+- [ ] Supabase project is restricted (exceed_egress_quota, HTTP 402 on auth and data): sign-in, bot replies, voices and saved data stay down until Master upgrades the Supabase plan/removes the spend cap or the quota resets. Then find and reduce the largest transfer sources.
+- [ ] Listening check for crackle and a real reply in the phone chat layout: blocked by YouTube bot check and the Supabase restriction.
+
 ## December 6 music, audiobook and sound audit — do not publish
 - [x] Master confirmed all five date-only December 4/5 uploads are music; added them without inventing names.
 - [x] Public channel audit: 666 Videos / 477 Shorts (1,143 uploads); eleven missing music uploads added to the shared source, all 44 public audiobook recordings already present. Hidden one confirmed 404 song; retained three unlisted songs with successful oEmbed responses.

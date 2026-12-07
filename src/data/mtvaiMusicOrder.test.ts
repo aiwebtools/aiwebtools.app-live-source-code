@@ -5,14 +5,14 @@ import { buildMtvaiMusicOrder, shuffleMtvaiOrder, freshMtvaiOrder } from "./mtva
 
 test("all players lead with current channel order even when their source gallery is reversed", () => {
   const gallery = [...RECENT_MTVAI_UPLOADS].reverse();
-  expect(buildMtvaiMusicOrder(gallery).slice(0, 5).map(v => v.id)).toEqual(["y3E7a2sxSLI", "paSjF96JCVo", "yqhMaIKXeRc", "WRlMiop_ilo", "XtLGBEzRClc"]);
+  expect(buildMtvaiMusicOrder(gallery).slice(0, 5).map(v => v.id)).toEqual(["XLPPI1Nmets", "8ixt7SPRg1g", "XG2DLSuVcYo", "T7jvOLEsjkc", "LUpcH1zAwZM"]);
 });
 
 test("ordering retains every legacy identity and preserves first-occurrence media metadata", () => {
   const first = { id: "legacy-one", title: "Legacy cinematic recording", gradient: "original" };
   const gallery = [first, { id: "legacy-short", title: "Legacy Short", gradient: "second" }, { ...first, gradient: "duplicate" }, ...RECENT_MTVAI_UPLOADS.map(v => ({ ...v, gradient: "channel" }))];
   const ordered = buildMtvaiMusicOrder(gallery);
-  expect(ordered.length).toBe(853);
+  expect(ordered.length).toBe(858);
   expect(ordered.find(v => v.id === first.id)).toBe(first);
   expect(ordered.some(v => v.id === "legacy-short")).toBe(true);
 });

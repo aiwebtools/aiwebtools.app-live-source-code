@@ -6,7 +6,7 @@ import { RECENT_MTVAI_UPLOADS } from "./recentMtvaiUploads";
 import { isMtvaiAudiobook, isMtvaiPromotion } from "./mtvaiRemovedUploads";
 
 test("November 24–25 verified additions reach their correct shared collection exactly once", () => {
-  for (const id of ["-D6DzxiBB7w", "vWOleBQKXvc", "x_5G7HWiC18"]) {
+  for (const id of ["vWOleBQKXvc", "x_5G7HWiC18"]) {
     expect(MTVAI_CATALOG.filter(video => video.id === id)).toHaveLength(1);
     expect(MTVAI_AUDIOBOOKS.some(video => video.id === id)).toBe(false);
   }

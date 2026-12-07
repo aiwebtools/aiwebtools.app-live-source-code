@@ -83,6 +83,16 @@ const JoinPage = () => {
     setBusy(true);
     setErrorMessage("");
     try {
+    // Check the account service first so a paused service shows a message here instead of a blank page.
+    const client = supabase as unknown as { supabaseUrl: string; supabaseKey: string };
+    const health = await fetch(`${client.supabaseUrl}/auth/v1/settings`, { headers: { apikey: client.supabaseKey } }).catch(() => null);
+    if (!health || !health.ok) {
+      const paused = "Sign-in is temporarily unavailable while our account service is paused. Please try again later.";
+      setErrorMessage(paused);
+      toast({ title: "Google sign-in unavailable", description: paused, variant: "destructive" });
+      setBusy(false);
+      return;
+    }
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}${redirectTo}` },

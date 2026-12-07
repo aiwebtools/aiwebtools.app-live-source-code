@@ -6,8 +6,8 @@ import { DECEMBER_6_MTVAI_UPLOADS } from "./december6MtvaiUploads";
 const LATER_DATED = new Set([...DECEMBER_4_MTVAI_UPLOADS, ...DECEMBER_6_MTVAI_UPLOADS].map(v => v.id));
 
 test("recent MTV AI additions are unique uploads inside the requested two-week window", () => {
-  expect(RECENT_MTVAI_UPLOADS).toHaveLength(851);
-  expect(new Set(RECENT_MTVAI_UPLOADS.map(v => v.id)).size).toBe(851);
+  expect(RECENT_MTVAI_UPLOADS).toHaveLength(856);
+  expect(new Set(RECENT_MTVAI_UPLOADS.map(v => v.id)).size).toBe(856);
   for (const video of RECENT_MTVAI_UPLOADS) {
     if (video.publishedAt !== null && !LATER_DATED.has(video.id)) {
       expect(Date.parse(video.publishedAt)).toBeGreaterThanOrEqual(Date.parse("2026-10-18T00:00:00Z"));

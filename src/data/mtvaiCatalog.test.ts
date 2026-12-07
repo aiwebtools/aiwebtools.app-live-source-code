@@ -7,14 +7,14 @@ import { MTVAI_AUDIOBOOKS } from "./mtvaiAudiobooks";
 import { REMOVED_MTVAI_UPLOAD_IDS, isMtvaiAudiobook, isMtvaiNonMusic } from "./mtvaiRemovedUploads";
 
 test("all existing pinned and book tracks survive in the shared catalog exactly once", () => {
-  expect(MTVAI_TRACK_COUNT).toBe(758);
+  expect(MTVAI_TRACK_COUNT).toBe(763);
   const ids = MTVAI_CATALOG.map(v => v.id);
-  expect(new Set(ids).size).toBe(758);
+  expect(new Set(ids).size).toBe(763);
   const books = new Set(MTVAI_AUDIOBOOKS.map(v => v.id));
   for (const video of [...legacy, ...RECENT_MTVAI_UPLOADS]) if (!REMOVED_MTVAI_UPLOAD_IDS.has(video.id) && !books.has(video.id) && !isMtvaiAudiobook(video) && !isMtvaiNonMusic(video)) expect(ids.includes(video.id)).toBe(true);
 });
 test("the theater, pinned and book queue lead with the verified latest music preview", () => {
-  expect(MTVAI_CATALOG[0].id).toBe("y3E7a2sxSLI");
+  expect(MTVAI_CATALOG[0].id).toBe("XLPPI1Nmets");
 });
 test("music lineup never contains audiobooks, removed uploads or repeats", () => {
   const books = new Set(MTVAI_AUDIOBOOKS.map(v => v.id));

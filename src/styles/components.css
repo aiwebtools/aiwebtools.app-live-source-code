@@ -839,3 +839,28 @@ body:has(.studio-embedded) .site-header { position: relative; }
   .tool-detail-content .p-8:has(.studio-embedded), .featured-story-content .p-8:has(.studio-embedded) { padding: 8px; }
   .studio-embedded .studio-topbar .studio-brand { display: none; }
 }
+/* Phone chat room: compact identity bar and message box so the conversation keeps most of the screen. */
+@media (max-width: 639px) {
+  .studio .studio-main .studio-bot-header { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 10px; }
+  .studio .studio-main .studio-bot-header .gpt-room-avatar { width: 36px; height: 36px; border-radius: 8px; }
+  .studio .studio-main .studio-bot-header .studio-bot-identity { flex: 1 1 0; min-width: 0; }
+  .studio .studio-main .studio-bot-header h1 { font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .studio .studio-main .studio-bot-header .studio-bot-description { display: none; }
+  .studio .studio-main .studio-bot-header .studio-header-actions { gap: 4px; }
+  .studio .studio-main .studio-bot-header .studio-voice-toggle { width: 36px; height: 36px; }
+  .studio .studio-main .studio-bot-header .studio-header-pdf { width: auto; flex-shrink: 0; }
+  .studio .studio-main .studio-header-pdf .op-gold-btn, .studio .studio-main .studio-header-pdf button { min-height: 36px; height: 36px; padding: 0 9px; gap: 4px; font-size: 0; }
+  .studio .studio-main .studio-header-pdf .op-gold-btn::after, .studio .studio-main .studio-header-pdf button::after { content: "Instructions"; font-size: 11px; font-weight: 700; letter-spacing: 0; }
+  .studio .studio-main > .relative.mx-4 { margin: 6px 10px 4px; }
+  .studio .studio-main > .relative.mx-4 input { height: 34px; font-size: 13px; }
+  .studio .studio-main .studio-composer { padding: 6px 8px max(6px, env(safe-area-inset-bottom)); }
+  .studio .studio-main .gpt-room-input textarea { padding: 10px 12px 4px; min-height: 44px; max-height: 96px; }
+  .studio .studio-main .studio-labeled-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px 6px 6px; }
+  .studio .studio-main .studio-labeled-tools > .studio-tool-action { height: 40px; gap: 2px; padding: 2px 1px; font-size: 9.5px; line-height: 1.1; }
+  .studio .studio-main .studio-labeled-tools > .studio-tool-action > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .studio .studio-main .studio-labeled-tools > .studio-tool-action svg { width: 16px; height: 16px; }
+  .studio .studio-main .studio-labeled-tools > .gpt-room-send { grid-column: span 2; flex-direction: row; }
+  .studio .studio-main .studio-labeled-tools > .gpt-room-send > span { flex-direction: row; align-items: center; gap: 6px; font-size: 12px; overflow: visible; }
+  .studio .studio-main .studio-status { margin-top: 4px; }
+  .studio .studio-main .studio-welcome .gpt-room-avatar { width: 44px; height: 44px; margin-bottom: 6px; }
+}
