@@ -917,6 +917,25 @@ export type Database = {
         }
         Relationships: []
       }
+      top_used_bots: {
+        Row: {
+          slug: string
+          updated_at: string
+          usage_rank: number
+        }
+        ComputedFields: never
+        Insert: {
+          slug: string
+          updated_at?: string
+          usage_rank: number
+        }
+        Update: {
+          slug?: string
+          updated_at?: string
+          usage_rank?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -1022,13 +1041,6 @@ export type Database = {
       reserve_gpt_free_run: {
         Args: { p_guest_key: string; p_limit: number; p_user_id: string }
         Returns: number
-      }
-      top_used_bots: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          slug: string
-          usage_rank: number
-        }[]
       }
     }
     Enums: {
