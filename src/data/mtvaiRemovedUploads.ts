@@ -1,4 +1,6 @@
-// Uploads Master removed from YouTube (oEmbed 404 on November 16, 2026).
+import { MTVAI_NON_MUSIC_IDS } from "./mtvaiNonMusicUploads";
+
+// Uploads confirmed unavailable on YouTube; keep records, not dead player entries.
 // Kept as a record but hidden from every music and audiobook lineup.
 export const REMOVED_MTVAI_UPLOAD_IDS = new Set([
   "-nrZhBBNChE",
@@ -11,6 +13,7 @@ export const REMOVED_MTVAI_UPLOAD_IDS = new Set([
   "eMf5XG054XU",
   "mxFKRIWF2Ok",
   "n9IEIcv2gEk",
+  "-D6DzxiBB7w",
 ]);
 
 type Upload = { id?: string; title: string; kind?: string };
@@ -33,6 +36,11 @@ export const isMtvaiPromotion = (video: Upload) =>
   (video.id !== undefined && PROMOTIONAL_UPLOAD_IDS.has(video.id)) ||
   /\bcommercial\b|commericial|commerical|\badvertisement\b|\bai tool demo\b/.test(video.title.toLowerCase()) ||
   (!MUSIC_TITLE.test(video.title) && PROMOTION_TITLE.test(video.title));
+
+/** Explicitly audited speech and demos are excluded even when old source titles call them music. */
+export const isMtvaiNonMusic = (video: Upload) =>
+  isMtvaiPromotion(video) || (video.id !== undefined && MTVAI_NON_MUSIC_IDS.has(video.id)) ||
+  (!MUSIC_TITLE.test(video.title) && /\bpodcast\b|\bpolitical (?:commentary|satire)\b|\bspoken (?:word|dialogue)\b|\bgame show\b|\bfilm (?:clip|scene|edit)\b|\bmovie moment\b|\btool (?:demo|showcase)\b/i.test(video.title));
 
 const AUDIOBOOK_TITLE = /audio\s?book|read[\s-]aloud|lost diary|resurrection diary|picture book|storybook|time machine: the first thousand doors/i;
 export const isMtvaiAudiobook = (video: Upload) =>

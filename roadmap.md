@@ -1,8 +1,16 @@
 # Roadmap
 
+## December 6 music, audiobook and sound audit — do not publish
+- [x] Master confirmed all five date-only December 4/5 uploads are music; added them without inventing names.
+- [x] Public channel audit: 666 Videos / 477 Shorts (1,143 uploads); eleven missing music uploads added to the shared source, all 44 public audiobook recordings already present. Hidden one confirmed 404 song; retained three unlisted songs with successful oEmbed responses.
+- [x] Excluded 98 clearly identified commentary/demo/non-song recordings from all shared music queues; preserved every source record and multipart book order. Music has 758 eligible records, not a claim that every ambiguous clip was individually heard.
+- [x] Theater, pinned and book-area queues reshuffle per visit/round and avoid previous opening IDs; opening music also avoids its previous clip. Desktop 1919px and phone 430px fresh theater starts differ; ordered Part One → Part Two completion-event checks pass.
+- [x] Removed pinned background pause/play loops and repeated gesture play commands; startup retries stop after playback starts. 38 focused regressions / 2,233 assertions pass; preview build OK, zero page errors in checked theater/book flows.
+- [ ] Full listening check for reported crackle and individually verifying ambiguous older footage: blocked by YouTube “Sign in to confirm you're not a bot” in the test browser. Actual video time remained zero on final desktop/phone tests; catalog selection/order verified, clean sound not claimed.
+
 ## December 5 channel additions and Library of Bastians — do not publish
 - [x] Full channel audit (661 Videos / 471 Shorts): nine missing music uploads added to the shared music catalog; no new audiobooks. 42 catalog checks pass; music page lists and loads the new videos.
-- [ ] Left out pending Master's ruling: untitled Shorts 94qn8zWMyOo ("December 4, 2026") and mvwQkGmC9qM ("December 2, 2026"), plus Hng_A12fYH4 (movie moment) and 3_jsSNXHcts (commentary) — not verifiable as music.
+- [x] December 6 resolution: 94qn8zWMyOo is now titled The Star Scribe — Spiral Light and mvwQkGmC9qM Ancient — Clip, both added; Hng_A12fYH4 (movie moment) and 3_jsSNXHcts (commentary) remain outside music.
 - [x] Activate Library of Bastians in all three menus and the footer using Master's exact https://libraryofbastian.lovable.app/?utm_id=9775; exact-destination test and desktop menu opening pass, desktop/phone footer screenshots checked.
 - [ ] Phone menu click verification: existing menu positions the last link below the 844px viewport during automated scrolling; footer is available. No unrelated menu layout edits retained.
 

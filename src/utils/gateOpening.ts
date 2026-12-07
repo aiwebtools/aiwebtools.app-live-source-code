@@ -20,11 +20,12 @@ export function isGateMusicVideo(title: string): boolean {
 }
 
 /** The caller supplies the shared music-only catalog, never the audiobook collection. */
-export function selectGateShort(videos: readonly GateClip[], random = Math.random): GateClip | null {
+export function selectGateShort(videos: readonly GateClip[], random = Math.random, previousId?: string): GateClip | null {
   const shorts = videos.filter(video => (video.kind === "music" || /\bmusic video\b/i.test(video.title)) && isGateMusicVideo(video.title) && (video.format === "shorts" || (
     typeof video.durationSeconds === "number" && video.durationSeconds > 0 && video.durationSeconds <= 60
   )));
   if (!shorts.length) return null;
-  const index = Math.min(shorts.length - 1, Math.max(0, Math.floor(random() * shorts.length)));
-  return shorts[index] ?? null;
+  const candidates = shorts.length > 1 ? shorts.filter(video => video.id !== previousId) : shorts;
+  const index = Math.min(candidates.length - 1, Math.max(0, Math.floor(random() * candidates.length)));
+  return candidates[index] ?? null;
 }

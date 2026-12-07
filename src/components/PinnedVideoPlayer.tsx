@@ -6,7 +6,7 @@ import type { Tool } from "@/types/tools";
 import { useScrollThreshold } from "@/hooks/useScrollThreshold";
 import mtvAiWebToolsLogo from "@/assets/mtv-aiwebtools-logo.png";
 import { RECENT_MTVAI_UPLOADS } from "@/data/recentMtvaiUploads";
-import { buildMtvaiMusicOrder, shuffleMtvaiOrder } from "@/data/mtvaiMusicOrder";
+import { buildMtvaiMusicOrder, freshMtvaiOrder } from "@/data/mtvaiMusicOrder";
 import MtvaiBrand from "@/components/MtvaiBrand";
 import MtvaiYouTubeLink from "@/components/MtvaiYouTubeLink";
 import MtvaiAudiobooksButton from "@/components/MtvaiAudiobooksButton";
@@ -356,7 +356,7 @@ export const buildMusicVideoOrder = buildMtvaiMusicOrder;
 
 // Every music round is a fresh random shuffle of the shared catalog — never
 // the same order twice; the round-end reshuffle avoids repeating the last track.
-const buildMusicOrder = (): typeof MUSIC_VIDEO_GALLERY => shuffleMtvaiOrder(MTVAI_CATALOG);
+const buildMusicOrder = (): typeof MUSIC_VIDEO_GALLERY => freshMtvaiOrder(MTVAI_CATALOG, "pinned");
 
 // Priority "wow factor" tools that blow minds - these play FIRST
 const WOW_FACTOR_TOOLS = new Set([
@@ -836,7 +836,7 @@ const PinnedVideoPlayer = memo(() => {
       const retryDelays = [600, 1500, 3000];
       const timers = retryDelays.map(delay =>
         setTimeout(() => {
-          if (userPausedRef.current) return;
+          if (userPausedRef.current || hasReceivedPlayStateRef.current) return;
           sendYTCommand('unMute');
           sendYTCommand('playVideo');
         }, delay)
@@ -1027,24 +1027,9 @@ const PinnedVideoPlayer = memo(() => {
         }
         if (data?.event === "onStateChange" && data?.info === 2) {
           setIsPlaying(false);
-          // SMOOTH PLAYBACK: if YouTube spuriously pauses (buffering, ad
-          // boundary, network hiccup) but the user did NOT press pause,
-          // immediately resume so music videos play through end-to-end.
-          if (!userPausedRef.current && isMusicMode) {
-            // Longer delay: resuming within 150ms fights YouTube's buffering
-            // and causes rapid pause/play cycles that sound like static.
-            setTimeout(() => {
-              if (!userPausedRef.current) sendYTCommand('playVideo');
-            }, 1200);
-          }
         }
         if (data?.info?.playerState === 2) {
           setIsPlaying(false);
-          if (!userPausedRef.current && isMusicMode) {
-            setTimeout(() => {
-              if (!userPausedRef.current) sendYTCommand('playVideo');
-            }, 1200);
-          }
         }
         
         // Playing updates arrive continuously; completion must not use a resetting wall clock.
@@ -1173,12 +1158,6 @@ const PinnedVideoPlayer = memo(() => {
     sendYTCommand('unMute');
     sendYTCommand('playVideo');
     window.dispatchEvent(new CustomEvent('pinnedPlayerPlaying'));
-    [120, 350, 800, 1400].forEach(delay => {
-      window.setTimeout(() => {
-        sendYTCommand('unMute');
-        sendYTCommand('playVideo');
-      }, delay);
-    });
   }, [sendYTCommand, pauseOtherYouTubePlayers]);
 
   const handleTogglePlay = useCallback(() => {
@@ -1196,11 +1175,6 @@ const PinnedVideoPlayer = memo(() => {
       sendYTCommand('unMute');
       sendYTCommand('playVideo');
       setIsPlaying(true);
-      [150, 500, 1200].forEach(d => window.setTimeout(() => {
-        if (userPausedRef.current) return;
-        sendYTCommand('unMute');
-        sendYTCommand('playVideo');
-      }, d));
     }
   }, [isPlaying, sendYTCommand, pauseOtherYouTubePlayers]);
 
@@ -1213,7 +1187,7 @@ const PinnedVideoPlayer = memo(() => {
       // blocking the main page video from starting.
       [300, 1200].forEach(delay => {
         window.setTimeout(() => {
-          if (userPausedRef.current) return;
+          if (userPausedRef.current || hasReceivedPlayStateRef.current) return;
           sendYTCommand('unMute');
           sendYTCommand('playVideo');
         }, delay);

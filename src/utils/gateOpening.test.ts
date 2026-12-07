@@ -22,6 +22,12 @@ test("random selection can choose different Shorts each opening", () => {
   expect(selectGateShort([], () => 0)).toBeNull();
 });
 
+test("opening never repeats its previous music clip when another eligible clip exists", () => {
+  const clips = [{ id: "one", title: "One — Choir | Official AI Music Video", kind: "music", format: "shorts" }, { id: "two", title: "Two — Choir | Official AI Music Video", kind: "music", format: "shorts" }];
+  expect(selectGateShort(clips, () => 0, "one")?.id).toBe("two");
+  expect(selectGateShort(clips, () => 0.99, "two")?.id).toBe("one");
+});
+
 test("the opening closes on a real ended event even when YouTube's playing notice was missed", () => {
   expect(gateOpeningEventAction({ state: 0 })).toBe("finish");
   expect(gateOpeningEventAction({ state: 1 })).toBe("play");

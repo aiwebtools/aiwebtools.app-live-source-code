@@ -10,7 +10,9 @@ import { NOVEMBER_20_MTVAI_UPLOADS } from "./november20MtvaiUploads";
 import { NOVEMBER_24_MTVAI_UPLOADS } from "./november24MtvaiUploads";
 import { NOVEMBER_25_MTVAI_UPLOADS } from "./november25MtvaiUploads";
 import { DECEMBER_4_MTVAI_UPLOADS } from "./december4MtvaiUploads";
+import { DECEMBER_6_MTVAI_UPLOADS } from "./december6MtvaiUploads";
 export const RECENT_MTVAI_UPLOADS = [
+  ...DECEMBER_6_MTVAI_UPLOADS,
   ...DECEMBER_4_MTVAI_UPLOADS,
   ...NOVEMBER_25_MTVAI_UPLOADS,
   ...NOVEMBER_24_MTVAI_UPLOADS,

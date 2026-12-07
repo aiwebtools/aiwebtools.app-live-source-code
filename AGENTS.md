@@ -64,7 +64,7 @@
 - Use generated directory totals for first-paint counts and actual catalog length for exports; distinct metrics must be explicitly labeled.
 - Count studio category rooms including every family version, matching the shared catalog total; filtered counts describe matching rooms, tool-category totals exclude appended recommendations, and public fallback snapshots mirror active directory rows. Tool-page static and rendered metadata use the shared displayed-category resolver to prevent first-paint drift.
 - Reserve a separate floating lane for Clone while Care Bot is open and contain phone conversation scrolling; controls must not cover one another.
-- Lead every MTVAI music queue with the shared channel upload order rather than randomizing new additions; preserve legacy identities and keep chronological metadata unknown when unverifiable.
+- Shuffle every MTVAI music queue freshly per visit and completed round, remembering only the previous opening ID; shared catalogs preserve identities while audiobooks stay ordered.
 - Render the music-channel signature through MtvaiBrand across header, footer and players; shared attribution prevents branding drift while preserving the main directory identity.
 - Reuse the lazy MTVAI audiobook collection across theater, pinned and book entry points; verified channel IDs and catalog union preserve recordings, and opening it suspends competing playback.
 - Scope exact intake-paragraph deduplication to screenplay-writer streams, preserving other prose and bot output; repeated model questions must not duplicate displayed or saved intake.

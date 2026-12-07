@@ -17,6 +17,7 @@ import MtvaiBrand from "@/components/MtvaiBrand";
 import MtvaiAudiobooksButton from "@/components/MtvaiAudiobooksButton";
 import BookPreview, { BOOK_TITLE } from "@/components/BookPreview";
 import { MTVAI_CATALOG } from "@/data/mtvaiCatalog";
+import { freshMtvaiOrder } from "@/data/mtvaiMusicOrder";
 import { createVideoCompletionGate } from "@/utils/mtvaiPlayback";
 import { youtubePlaybackUrl, VIDEO_QUALITY } from "@/utils/videoPlayback";
 
@@ -875,7 +876,7 @@ const BookPromotionCard = () => {
 
   // Randomize videos on component mount
   // Pin the newest showcase video first, keep IHY7AlYJhUc at 4th, shuffle the rest
-  const videos = useMemo(() => {
+  const [videos, setVideos] = useState(() => {
     // Defensive dedupe by video id so the same clip can never appear twice
     const seen = new Set<string>();
     const uniqueVideos = originalVideos.filter((v): v is typeof originalVideos[number] & { id: string } => {
@@ -1099,8 +1100,8 @@ const BookPromotionCard = () => {
 
     const middle = uniqueVideos.filter(v => !verticalSet.has(v.id) && !sunoLyricIds.has(v.id));
     const tail   = uniqueVideos.filter(v => sunoLyricIds.has(v.id));
-    return MTVAI_CATALOG.map(video => ({ ...video, gradient: uniqueVideos.find(v => v.id === video.id)?.gradient || "from-primary/20 to-primary/10" }));
-  }, []);
+    return freshMtvaiOrder(MTVAI_CATALOG, "book-carousel").map(video => ({ ...video, gradient: uniqueVideos.find(v => v.id === video.id)?.gradient || "from-primary/20 to-primary/10" }));
+  });
 
   const videosPerPage = 3;
   const totalDesktopPages = Math.ceil(videos.length / videosPerPage);
@@ -1131,14 +1132,20 @@ const BookPromotionCard = () => {
   // a full video and expects continuous playback.
   const handleVideoEnd = useCallback(() => {
     stopAllBookVideos();
+    if (currentVideoIndex === videos.length - 1) {
+      setVideos(freshMtvaiOrder(videos, "book-carousel", videos[currentVideoIndex]?.id));
+      setCurrentVideoIndex(0);
+      setDesktopIndex(0);
+    } else {
     setCurrentVideoIndex((prev) => {
       const next = (prev + 1) % videos.length;
       setDesktopIndex(Math.floor(next / videosPerPage));
       return next;
     });
+    }
     setIsAutoPlaying(true);
     setIsPaused(true); // keep idle cycle off; the next video will autoplay itself
-  }, [stopAllBookVideos, videos.length, videosPerPage]);
+  }, [stopAllBookVideos, videos, videosPerPage, currentVideoIndex]);
 
   // Auto-cycle effect - pauses when video is playing
   useEffect(() => {

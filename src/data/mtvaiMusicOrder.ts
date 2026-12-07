@@ -39,3 +39,12 @@ export function shuffleMtvaiOrder<T extends { id: string }>(items: T[], avoidFir
   }
   return shuffled;
 }
+
+/** Remember only the previous opening ID, not the queue: each visit is still freshly shuffled. */
+export function freshMtvaiOrder<T extends { id: string }>(items: T[], lane: string, avoidFirstId?: string): T[] {
+  let previous = avoidFirstId;
+  try { previous ??= localStorage.getItem(`mtvai-last-first:${lane}`) ?? undefined; } catch { /* private mode */ }
+  const order = shuffleMtvaiOrder(items, previous);
+  try { if (order[0]) localStorage.setItem(`mtvai-last-first:${lane}`, order[0].id); } catch { /* in-memory shuffle remains */ }
+  return order;
+}

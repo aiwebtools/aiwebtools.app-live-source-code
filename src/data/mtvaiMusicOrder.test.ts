@@ -1,18 +1,18 @@
 // @ts-ignore -- Bun executes regression tests.
 import { expect, test } from "bun:test";
 import { RECENT_MTVAI_UPLOADS } from "./recentMtvaiUploads";
-import { buildMtvaiMusicOrder, shuffleMtvaiOrder } from "./mtvaiMusicOrder";
+import { buildMtvaiMusicOrder, shuffleMtvaiOrder, freshMtvaiOrder } from "./mtvaiMusicOrder";
 
 test("all players lead with current channel order even when their source gallery is reversed", () => {
   const gallery = [...RECENT_MTVAI_UPLOADS].reverse();
-  expect(buildMtvaiMusicOrder(gallery).slice(0, 5).map(v => v.id)).toEqual(["JPeDsEds6r4", "A1yfBlv-yo8", "0xoedePut4U", "pAVgfQdyVfc", "Rpn8qt3QZlA"]);
+  expect(buildMtvaiMusicOrder(gallery).slice(0, 5).map(v => v.id)).toEqual(["y3E7a2sxSLI", "paSjF96JCVo", "yqhMaIKXeRc", "WRlMiop_ilo", "XtLGBEzRClc"]);
 });
 
 test("ordering retains every legacy identity and preserves first-occurrence media metadata", () => {
   const first = { id: "legacy-one", title: "Legacy cinematic recording", gradient: "original" };
   const gallery = [first, { id: "legacy-short", title: "Legacy Short", gradient: "second" }, { ...first, gradient: "duplicate" }, ...RECENT_MTVAI_UPLOADS.map(v => ({ ...v, gradient: "channel" }))];
   const ordered = buildMtvaiMusicOrder(gallery);
-  expect(ordered.length).toBe(842);
+  expect(ordered.length).toBe(853);
   expect(ordered.find(v => v.id === first.id)).toBe(first);
   expect(ordered.some(v => v.id === "legacy-short")).toBe(true);
 });
@@ -32,6 +32,27 @@ test("shuffle never opens a new round with the track that just finished", () => 
   const lastId = gallery[gallery.length - 1].id;
   for (let n = 0; n < 20; n++) {
     expect(shuffleMtvaiOrder(gallery, lastId)[0].id).not.toBe(lastId);
+  }
+});
+
+test("fresh music visits retain no queue and avoid the previous first track even with identical randomness", () => {
+  const storage = new Map<string, string>();
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const originalRandom = Math.random;
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: { getItem: (k: string) => storage.get(k) ?? null, setItem: (k: string, v: string) => storage.set(k, v) } });
+  Math.random = () => 0.5;
+  try {
+    const tracks = [{ id: "a" }, { id: "b" }, { id: "c" }];
+    for (const lane of ["pinned", "theater", "book-carousel"]) {
+      const first = freshMtvaiOrder(tracks, lane);
+      const second = freshMtvaiOrder(tracks, lane);
+      expect(second[0].id).not.toBe(first[0].id);
+      expect(new Set(second.map(v => v.id)).size).toBe(3);
+    }
+  } finally {
+    Math.random = originalRandom;
+    if (originalStorage) Object.defineProperty(globalThis, "localStorage", originalStorage);
+    else Reflect.deleteProperty(globalThis, "localStorage");
   }
 });
 

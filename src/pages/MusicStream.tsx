@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, SkipForward, SkipBack, Volume2, VolumeX, Home, Search, X } from "lucide-react";
 import { MTVAI_CATALOG } from "@/data/mtvaiCatalog";
-import { shuffleMtvaiOrder } from "@/data/mtvaiMusicOrder";
+import { freshMtvaiOrder } from "@/data/mtvaiMusicOrder";
 import mtvAiWebToolsLogo from "@/assets/mtv-aiwebtools-logo.png";
 import GlobalSearchBar from "@/components/LazyGlobalSearchBar";
 import DownloadLibraryButton from "@/components/DownloadLibraryButton";
@@ -55,10 +55,10 @@ const MusicStream = () => {
   // Truly random playback order every time the user enters the theater.
   // The session token guarantees a fresh shuffle per visit (not just first mount),
   // and the shuffled queue starts at position 0 so any video can open the session.
-  const playlist = useMemo(() => {
+  const [playlist, setPlaylist] = useState(() => {
     void newSessionShuffleToken();
-    return shuffleMtvaiOrder(MTVAI_CATALOG);
-  }, []);
+    return freshMtvaiOrder(MTVAI_CATALOG, "theater");
+  });
   const visibleTracks = useMemo(() => playlist.map((track, index) => ({ ...track, index })).filter(track => track.title.toLowerCase().includes(trackQuery.toLowerCase())), [playlist, trackQuery]);
 
   // The queue itself is freshly randomized; begin at its first item so the
@@ -151,12 +151,15 @@ const MusicStream = () => {
 
         // Real active-frame ended events must not be rejected by elapsed-time guesses.
         advancedForRef.current = current.id;
-        setIdx(i => (i + 1) % playlist.length);
+        if (idx === playlist.length - 1) {
+          setPlaylist(freshMtvaiOrder(MTVAI_CATALOG, "theater", current.id));
+          setIdx(0);
+        } else setIdx(i => i + 1);
       } catch {}
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
-  }, [playlist.length, current.id]);
+  }, [playlist.length, current.id, idx]);
 
   // Subscribe to YouTube iframe events so onStateChange messages actually fire.
   // Without this `{event:"listening"}` handshake, end-of-video (info === 0)
