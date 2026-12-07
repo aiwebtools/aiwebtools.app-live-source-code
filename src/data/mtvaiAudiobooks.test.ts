@@ -3,6 +3,23 @@ import { expect, test } from "bun:test";
 import { audiobookEdition, audiobookPart, orderMtvaiAudiobooks, nextMtvaiAudiobookPart, findMtvaiAudiobooks, MTVAI_AUDIOBOOKS, VERIFIED_MTVAI_AUDIOBOOKS } from "./mtvaiAudiobooks";
 import { RECENT_MTVAI_UPLOADS } from "./recentMtvaiUploads";
 import { REMOVED_MTVAI_UPLOAD_IDS } from "./mtvaiRemovedUploads";
+import { groupMtvaiAudiobooks } from "./mtvaiAudiobooks";
+
+test("phone book groups preserve every recording and keep all nine multipart editions in sequence", () => {
+  const groups = groupMtvaiAudiobooks(MTVAI_AUDIOBOOKS);
+  expect(groups.flatMap(group => group.recordings).map(book => book.id).sort()).toEqual(MTVAI_AUDIOBOOKS.map(book => book.id).sort());
+  expect(groups.filter(group => group.recordings.length > 1)).toHaveLength(9);
+  for (const group of groups.filter(group => group.recordings.length > 1)) {
+    expect(group.recordings.map(book => audiobookPart(book.title)?.number)).toEqual([1, 2]);
+  }
+});
+
+test("a multipart book search retains the ordered edition without merging its opening", () => {
+  const groups = groupMtvaiAudiobooks(findMtvaiAudiobooks("marie curie"));
+  expect(groups).toHaveLength(2);
+  expect(groups[0].recordings.map(book => book.id)).toEqual(["1iwXFUrn1CM", "P0tmDN4AEfU"]);
+  expect(groups[1].recordings[0].id).toBe("FMAstSXaVVM");
+});
 
 test("audiobook collection preserves every previously cataloged audiobook", () => {
   for (const book of RECENT_MTVAI_UPLOADS.filter(v => v.kind === "audiobook" && !REMOVED_MTVAI_UPLOAD_IDS.has(v.id))) {

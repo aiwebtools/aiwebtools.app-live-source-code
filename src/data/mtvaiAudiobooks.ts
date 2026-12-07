@@ -70,3 +70,19 @@ export function audiobookEdition(title: string) {
   if (/full audiobook/i.test(title)) return "Full audiobook";
   return "Audiobook";
 }
+
+/** Group only real multipart editions; openings and alternate recordings remain separate. */
+export function groupMtvaiAudiobooks<T extends { id: string; title: string }>(books: T[]) {
+  const groups: { id: string; title: string; recordings: T[] }[] = [];
+  const byWork = new Map<string, (typeof groups)[number]>();
+  for (const book of orderMtvaiAudiobooks([...books])) {
+    const part = audiobookPart(book.title);
+    const existing = part ? byWork.get(part.work) : undefined;
+    if (existing) { existing.recordings.push(book); continue; }
+    const title = part ? book.title.split(/\bpart\s/i)[0].replace(/\b(?:full[ -]cast|full)?\s*audiobook\b/gi, "").replace(/[\s,|—–-]+$/, "").trim() : book.title;
+    const group = { id: part ? `work:${part.work}` : book.id, title, recordings: [book] };
+    groups.push(group);
+    if (part) byWork.set(part.work, group);
+  }
+  return groups;
+}

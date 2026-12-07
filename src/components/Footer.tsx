@@ -20,6 +20,7 @@ import LibraryOfBastiansShelf from "@/components/LibraryOfBastiansShelf";
 import { FEATURED_LINKS } from "@/data/featuredLinks";
 import MtvaiYouTubeLink from "@/components/MtvaiYouTubeLink";
 import { Button } from "@/components/ui/button";
+import { COMPANY_IDENTITY } from "@/data/companyIdentity";
 
 const Footer = () => {
   const [submitOpen, setSubmitOpen] = useState(false);
@@ -217,6 +218,7 @@ Best regards,
           </div>
         </section>
         <LibraryOfBastiansShelf />
+        <p className="mb-5 text-center text-sm text-muted-foreground">{COMPANY_IDENTITY.disclosure}</p>
         <FooterBottom handleExternalLink={handleExternalLink} />
 
         {/* ⚡ Use AI For Good — Human Bill of Rights call-to-conscience ⚡ */}

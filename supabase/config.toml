@@ -1,5 +1,8 @@
 project_id = "huupailptzvcykyqdkar"
 
+[functions.request-audiobook]
+verify_jwt = false
+
 [functions.submit-tool]
 verify_jwt = false
 

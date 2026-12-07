@@ -332,3 +332,11 @@
 - [x] 5 Every bot gets its own stable studio voice (all 11 used) + own tone; basic voice only on real credit exhaustion
 - [x] 6 Seven exact links in footer + MTVai YouTube buttons
 - [x] 7 "Opening the Matrix" route text removed; quick-load spinner only after 1.2s
+
+## December 7 audiobook polish and saved requests
+- [x] Group all nine multipart editions; preserve all 44 recordings, explicit ordered parts, next/previous and auto-continue controls
+- [x] Implement protected saved book requests and existing Gmail owner notifications, honest separate delivery state and same-request retry
+- [x] Brand the player, request emails and footer as AWT Productions / AI Web Tools LLC
+- [x] 14 tests / 875 assertions; phone 443×695 and 360×640 and desktop 1919×1080 layouts; controlled completion and email-retry checks; build OK; not published
+- [ ] Live save/email verification blocked: Supabase functions return HTTP 402 exceed_egress_quota; restore owner billing/limits before rechecking
+- [ ] Actual listening verification blocked: YouTube bot-check screen in sandbox; ordered completion was verified with controlled player events, not real audio

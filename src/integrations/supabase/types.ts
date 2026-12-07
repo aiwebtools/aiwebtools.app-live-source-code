@@ -51,6 +51,43 @@ export type Database = {
         }
         Relationships: []
       }
+      audiobook_requests: {
+        Row: {
+          book_title: string
+          created_at: string
+          details: string | null
+          email: string
+          id: string
+          name: string
+          notification_status: string
+          request_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          book_title: string
+          created_at?: string
+          details?: string | null
+          email: string
+          id?: string
+          name: string
+          notification_status?: string
+          request_key: string
+          updated_at?: string
+        }
+        Update: {
+          book_title?: string
+          created_at?: string
+          details?: string | null
+          email?: string
+          id?: string
+          name?: string
+          notification_status?: string
+          request_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       care_bot_logs: {
         Row: {
           assistant_reply: string | null
