@@ -16,7 +16,7 @@ import MtvaiBrand from "./MtvaiBrand";
 import brandVideo from "@/assets/videos/aiwebtools_awakening_brand.mp4.asset.json";
 import { Link } from "react-router-dom";
 import { OFFICIAL_SOCIAL_ACCOUNTS, orderSocialAccounts } from "@/data/officialSocialAccounts";
-import LibraryOfBastiansButton from "@/components/LibraryOfBastiansButton";
+import LibraryOfBastiansShelf from "@/components/LibraryOfBastiansShelf";
 import { FEATURED_LINKS } from "@/data/featuredLinks";
 import MtvaiYouTubeLink from "@/components/MtvaiYouTubeLink";
 import { Button } from "@/components/ui/button";
@@ -215,8 +215,8 @@ Best regards,
               </Button>
             ))}
           </div>
-          <div className="mx-auto mt-4 max-w-sm"><LibraryOfBastiansButton /></div>
         </section>
+        <LibraryOfBastiansShelf />
         <FooterBottom handleExternalLink={handleExternalLink} />
 
         {/* ⚡ Use AI For Good — Human Bill of Rights call-to-conscience ⚡ */}

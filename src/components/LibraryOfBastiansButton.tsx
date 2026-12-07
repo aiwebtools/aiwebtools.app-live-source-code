@@ -1,5 +1,5 @@
 import { ArrowUpRight, LibraryBig } from "lucide-react";
-import { LIBRARY_OF_BASTIANS } from "@/data/libraryOfBastians";
+import { LIBRARY_OF_BASTIANS, LIBRARY_OF_BASTIANS_BOOKS } from "@/data/libraryOfBastians";
 import { createTimePortalEffect } from "@/utils/timeEffects";
 
 /** Branded bookstore link shared by every menu and the footer so the destination cannot drift. */
@@ -18,7 +18,7 @@ export default function LibraryOfBastiansButton({ onNavigate, className = "" }: 
       <LibraryBig className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
       <span className="min-w-0">
         <span className="block font-serif text-sm font-bold uppercase tracking-wide text-amber-100">{label}</span>
-        <span className="block text-[11px] font-medium text-emerald-300">{sponsor}</span>
+        <span className="block text-[11px] font-medium text-emerald-300">{LIBRARY_OF_BASTIANS_BOOKS.length} books · {sponsor}</span>
       </span>
       <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-amber-200" aria-hidden="true" />
     </a>
