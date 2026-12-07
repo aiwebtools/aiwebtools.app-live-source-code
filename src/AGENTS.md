@@ -1,0 +1,1 @@
+- Pass backend error text shown to visitors through `friendlyServiceError` (`utils/serviceNotice.ts`); host billing or network wording must never reach the page.

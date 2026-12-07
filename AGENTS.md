@@ -72,4 +72,3 @@
 - Use getUserMedia for first mic permission, then start recognition synchronously in the tap once granted (Safari); keep voice-input callbacks in refs, and allow `microphone=(self)` in Permissions-Policy; blocked policy or unstable callbacks silently kill dictation.
 - Prioritize exact discovery names after merging community suggestions; test the public search worker against its shipped catalog so source-only ranking tests cannot hide live regressions.
 - Derive directory counts, category membership and paginated filters from the same name-unique catalog; use purpose metadata rather than incidental prose, sort alphabetically before pagination, and preserve source records and bot versions when hiding duplicate listings.
-- Pass backend error text shown to visitors through `friendlyServiceError` (`src/utils/serviceNotice.ts`); host billing or network wording must never reach the page.
