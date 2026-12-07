@@ -6,6 +6,7 @@ import { loadStudioBots, type StudioBot } from "@/components/bot-studio/botCatal
 import { Button } from "@/components/ui/button";
 import { countCategoryAssistants, groupBotsByCategory, botEditionLabel } from "@/components/bot-studio/botCategories";
 import CommunityAppsMenuSection from "./CommunityAppsMenuSection";
+import { TopUsedBadge, pickTopUsed, useTopUsedBots } from "@/components/bot-studio/topUsedBots";
 import { searchStudioBots } from "@/components/bot-studio/botSubjects";
 import { normalizeSearchName } from '@/utils/search/enterTarget';
 
@@ -18,6 +19,9 @@ export default function BotSuiteMenuSection({ onNavigate, gptsOnly = false, full
   const [retry, setRetry] = useState(0);
   const [query, setQuery] = useState("");
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const topUsedSlugs = useTopUsedBots();
+  const topUsed = useMemo(() => pickTopUsed(bots, topUsedSlugs), [bots, topUsedSlugs]);
+  const isTop = (versions: readonly StudioBot[]) => versions.some((bot) => topUsedSlugs.includes(bot.slug));
 
   useEffect(() => {
     if (!open || bots) return;
@@ -94,6 +98,10 @@ export default function BotSuiteMenuSection({ onNavigate, gptsOnly = false, full
               <p className="px-1 text-[10px] font-bold uppercase tracking-wide text-accent-foreground">Best match for your task</p>
               {best.map((b) => <Button variant="ghost" key={b.slug} type="button" onClick={() => go(`/app/${b.slug}`)} className="h-auto min-h-9 w-full justify-start px-1 py-1 text-left text-sm font-semibold text-foreground">{b.display_name}</Button>)}
             </div>}
+            {!query && topUsed.length > 0 && <div data-testid="top-used-bots" className="top-used-panel mb-2">
+              <p className="top-used-heading"><TopUsedBadge /> Most used right now</p>
+              {topUsed.map((b, i) => <Button variant="ghost" key={b.slug} type="button" onClick={() => go(`/app/${b.slug}`)} title={b.display_name} className="h-auto min-h-9 w-full justify-start gap-2 px-1 py-1 text-left text-sm font-semibold text-foreground"><span className="top-used-rank">{i + 1}</span><span className="top-used-name">{b.display_name}</span></Button>)}
+            </div>}
             {bots && groups.length === 0 && <p className="p-2 text-xs text-muted-foreground">No bots match.</p>}
             {groups.map(([category, families]) => {
               const expanded = Boolean(query) || openGroup === category;
@@ -105,8 +113,8 @@ export default function BotSuiteMenuSection({ onNavigate, gptsOnly = false, full
                   </Button>
                   {expanded && families.map(({ key, base, editions: versions, featured }) => (
                     <div key={key} className="py-0.5 pl-2">
-                      {versions.length === 1 ? <Button variant="ghost" type="button" title={base.display_name} onClick={() => go(`/app/${base.slug}`)} className="h-auto min-h-9 w-full justify-start px-1 py-1 text-left text-sm text-foreground">{base.display_name}</Button> :
-                      <details open={Boolean(query)}><summary className="cursor-pointer py-2 text-sm text-foreground">{base.display_name} {featured && <small className="text-primary">FEATURED</small>} <span className="text-xs text-muted-foreground">· {versions.length} editions</span></summary>
+                      {versions.length === 1 ? <Button variant="ghost" type="button" title={base.display_name} onClick={() => go(`/app/${base.slug}`)} className="h-auto min-h-9 w-full justify-start gap-2 px-1 py-1 text-left text-sm text-foreground"><span className="min-w-0 whitespace-normal">{base.display_name}</span>{isTop(versions) && <TopUsedBadge />}</Button> :
+                      <details open={Boolean(query)}><summary className="cursor-pointer py-2 text-sm text-foreground">{base.display_name} {featured && <small className="text-primary">FEATURED</small>} {isTop(versions) && <TopUsedBadge />} <span className="text-xs text-muted-foreground">· {versions.length} editions</span></summary>
                         <div className="grid grid-cols-2 gap-1">{versions.map((v, i) => <Button variant="outline" key={v.slug} type="button" onClick={() => go(`/app/${v.slug}`)} aria-label={`${base.display_name} ${botEditionLabel(v, i)}`} title={v.display_name} className="h-auto min-h-9 whitespace-normal px-1 text-xs text-primary">{botEditionLabel(v, i)}</Button>)}</div>
                       </details>}
                     </div>

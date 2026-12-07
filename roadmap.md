@@ -1,5 +1,14 @@
 # Roadmap
 
+## December 7 (later) shuffle memory, Top Used tags and bot health review — do not publish
+- [x] Channel rescan: still 666 Videos / 482 Shorts, every public upload already on the site; nothing new to add.
+- [x] Starter video and all three music players skip the last 40 openers seen on the device; four fresh homepage loads gave four different starter clips.
+- [x] Top Used: `top_used_bots` table refreshes itself hourly from successful replies (30 days); gold tag plus "Most used right now" panel in the studio side list, header bot menu and /gpts. Checked desktop side list and 443px directory with the built-in snapshot (live read blocked while Supabase is paused).
+- [x] Chat log review (7 days): 5,101 good replies; 3,884 "browser could not start its voice" reports, 126 picture-backup failures, 29 dropped replies, 4 web-search failures.
+- [ ] Blocked by the Supabase pause (HTTP 402): live tests of file upload, image analysis, web search and voices; reading the live Top Used list in the browser.
+- [ ] ElevenLabs: 29,985 of 30,000 characters used, reset about December 21; no new bot recordings can be generated before then.
+- [ ] Decide with Master how to cut voice data transfer (very long replies read aloud automatically are the likely main source; not measured).
+
 ## December 7 new songs, phone chat fit and sign-in outage — do not publish
 - [x] Channel audit 666 Videos / 482 Shorts: five new songs added to the shared music source (763 music, 44 audiobooks, none missing); two podcast episodes (n75wjcYTcJo, kSHw45EXJ84) stay out of music. 49 catalog checks pass.
 - [x] Phone chat room: one-line identity bar, compact two-row tools and shorter message box; checked at 443x695 and 360x640 on the empty room only.

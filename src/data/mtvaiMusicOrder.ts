@@ -40,11 +40,41 @@ export function shuffleMtvaiOrder<T extends { id: string }>(items: T[], avoidFir
   return shuffled;
 }
 
-/** Remember only the previous opening ID, not the queue: each visit is still freshly shuffled. */
+const RECENT_LIMIT = 40;
+
+/** Opening IDs this device saw most recently in one lane, newest first. */
+export function readRecentMtvaiOpeners(lane: string): string[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(`mtvai-recent-first:${lane}`) || "[]");
+    if (Array.isArray(saved)) return saved.filter((id): id is string => typeof id === "string").slice(0, RECENT_LIMIT);
+  } catch { /* private mode or damaged entry */ }
+  try { const last = localStorage.getItem(`mtvai-last-first:${lane}`); return last ? [last] : []; } catch { return []; }
+}
+
+export function rememberMtvaiOpener(lane: string, id: string): void {
+  try {
+    const recent = [id, ...readRecentMtvaiOpeners(lane).filter((item) => item !== id)].slice(0, RECENT_LIMIT);
+    localStorage.setItem(`mtvai-recent-first:${lane}`, JSON.stringify(recent));
+    localStorage.setItem(`mtvai-last-first:${lane}`, id);
+  } catch { /* in-memory shuffle remains */ }
+}
+
+/** Move a not-recently-opened track to the front; never the avoided one when another exists. */
+export function leadWithUnseen<T extends { id: string }>(order: T[], recent: readonly string[], avoidFirstId?: string): T[] {
+  if (order.length < 2) return order;
+  // Never let the memory cover the whole list, or nothing would be eligible.
+  const blocked = new Set(recent.slice(0, Math.min(recent.length, order.length - 1)));
+  if (avoidFirstId) blocked.add(avoidFirstId);
+  const index = order.findIndex((item) => !blocked.has(item.id));
+  if (index <= 0) return order;
+  const next = [...order];
+  [next[0], next[index]] = [next[index], next[0]];
+  return next;
+}
+
+/** Each visit is freshly shuffled and opens with a track this device has not opened recently. */
 export function freshMtvaiOrder<T extends { id: string }>(items: T[], lane: string, avoidFirstId?: string): T[] {
-  let previous = avoidFirstId;
-  try { previous ??= localStorage.getItem(`mtvai-last-first:${lane}`) ?? undefined; } catch { /* private mode */ }
-  const order = shuffleMtvaiOrder(items, previous);
-  try { if (order[0]) localStorage.setItem(`mtvai-last-first:${lane}`, order[0].id); } catch { /* in-memory shuffle remains */ }
+  const order = leadWithUnseen(shuffleMtvaiOrder(items, avoidFirstId), readRecentMtvaiOpeners(lane), avoidFirstId);
+  if (order[0]) rememberMtvaiOpener(lane, order[0].id);
   return order;
 }

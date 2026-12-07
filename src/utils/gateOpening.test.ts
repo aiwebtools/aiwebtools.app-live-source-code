@@ -51,3 +51,9 @@ test("rejects tool promos and commercials", () => {
 test("keeps real music videos", () => {
     expect(isGateMusicVideo("Temple is Within — The Sugarlight Choir | Official AI Music Video")).toBe(true);
 });
+
+test("the starter video skips every clip this device opened recently", () => {
+  const clips = ["a", "b", "c"].map(id => ({ id, title: `${id} — Choir | Official AI Music Video`, kind: "music", format: "shorts" }));
+  for (let run = 0; run < 30; run++) expect(selectGateShort(clips, Math.random, ["a", "b"])?.id).toBe("c");
+  expect(selectGateShort(clips, Math.random, ["c", "a", "b"])?.id).toBe("b");
+});

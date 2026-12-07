@@ -58,12 +58,10 @@ export default function GateOpeningVideo({ onFinish }: { onFinish: () => void })
     let alive = true;
     close.current?.focus();
     // Neither the catalog download nor the iframe blocks mounting the actual page.
-    void import("@/data/mtvaiCatalog").then(({ MTVAI_CATALOG }) => {
+    void Promise.all([import("@/data/mtvaiCatalog"), import("@/data/mtvaiMusicOrder")]).then(([{ MTVAI_CATALOG }, { readRecentMtvaiOpeners, rememberMtvaiOpener }]) => {
       if (!alive) return;
-      let previous: string | undefined;
-      try { previous = localStorage.getItem("mtvai-last-first:opening") ?? undefined; } catch { /* private mode */ }
-      const selected = selectGateShort(MTVAI_CATALOG, Math.random, previous);
-      try { if (selected) localStorage.setItem("mtvai-last-first:opening", selected.id); } catch { /* playback remains available */ }
+      const selected = selectGateShort(MTVAI_CATALOG, Math.random, readRecentMtvaiOpeners("opening"));
+      if (selected) rememberMtvaiOpener("opening", selected.id);
       if (selected) setClip(selected); else finish();
     }).catch(() => { if (alive) finish(); });
     const unavailable = window.setTimeout(() => { if (!playing.current) finish(); }, 15000);

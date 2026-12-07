@@ -864,3 +864,14 @@ body:has(.studio-embedded) .site-header { position: relative; }
   .studio .studio-main .studio-status { margin-top: 4px; }
   .studio .studio-main .studio-welcome .gpt-room-avatar { width: 44px; height: 44px; margin-bottom: 6px; }
 }
+/* Most-used bots: gold tag and a ranked panel so they stand out in every bot list. */
+.top-used-badge { display: inline-flex; flex-shrink: 0; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px; border: 1px solid hsl(var(--instruction-gold) / .7); background: hsl(var(--instruction-gold) / .16); color: hsl(var(--instruction-gold)); font-size: 9px; font-weight: 800; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.top-used-panel { padding: 6px; border-radius: 10px; border: 1px solid hsl(var(--instruction-gold) / .45); background: hsl(var(--instruction-gold) / .07); }
+.top-used-heading { display: flex; align-items: center; gap: 6px; padding: 0 2px 4px; font-size: 10px; font-weight: 700; color: hsl(var(--muted-foreground)); }
+.top-used-rank { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 999px; background: hsl(var(--instruction-gold) / .2); color: hsl(var(--instruction-gold)); font-size: 10px; font-weight: 800; }
+.top-used-name { min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.top-used-panel { min-width: 0; max-width: 100%; overflow: hidden; }
+.top-used-panel > button { min-width: 0; max-width: 100%; overflow: hidden; }
+.studio .top-used-name { font-size: 12px; line-height: 1.3; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* The panel must take its width from the list, never from a long bot name. */
+.top-used-panel { width: 0; min-width: 100%; box-sizing: border-box; }

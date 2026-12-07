@@ -1,7 +1,7 @@
 // @ts-ignore -- Bun executes regression tests.
 import { expect, test } from "bun:test";
 import { RECENT_MTVAI_UPLOADS } from "./recentMtvaiUploads";
-import { buildMtvaiMusicOrder, shuffleMtvaiOrder, freshMtvaiOrder } from "./mtvaiMusicOrder";
+import { buildMtvaiMusicOrder, shuffleMtvaiOrder, freshMtvaiOrder, leadWithUnseen } from "./mtvaiMusicOrder";
 
 test("all players lead with current channel order even when their source gallery is reversed", () => {
   const gallery = [...RECENT_MTVAI_UPLOADS].reverse();
@@ -59,4 +59,11 @@ test("fresh music visits retain no queue and avoid the previous first track even
 test("thirty verified missing recordings exist exactly once including older omitted music", () => {
   const ids = ["6Ks3GfR6jro", "uJA-wr1dqA4", "BBhxfWS2BQA", "XDS4qsb48h0", "kqMPocOgEZ8", "aPg82f-RCO8", "d3uaQz7oRAs", "tCnwnD_Rak0", "m2crGAhbs5g", "7qxEnBR2BwQ", "xoUdjZDgplw", "jVFTGCeuNSM", "3HCv5_QldrU", "rBQTUrvHcR8", "zdKfwsQwOLE", "NG7PbOalxUM", "HRGQu4C0nlw", "YylbTHRVx-o", "KhN8nZJHBUc", "hwr5ESYSCYg", "PWUOBfZfn3g", "vrNQq-7Ozmg", "vjNeVmMB3M4", "zQM0vDkuahY", "qXMkOyy0CZo", "zjQZLfNwMO0", "WEVmUrb5AFI", "Ns-Pd9wFCpo", "eD3MCwW_hLg", "DuyXt9mJ2uk"];
   for (const id of ids) expect(RECENT_MTVAI_UPLOADS.filter(v => v.id === id && v.kind === "music").length).toBe(1);
+});
+test("an opener this device saw recently never leads the next visit while others remain", () => {
+  const items = ["a", "b", "c", "d"].map(id => ({ id }));
+  for (let run = 0; run < 50; run++) expect(leadWithUnseen(shuffleMtvaiOrder(items), ["a", "b", "c"])[0].id).toBe("d");
+  // Memory longer than the list still leaves the oldest opener playable.
+  expect(leadWithUnseen(items, ["a", "b", "c", "d"])[0].id).toBe("d");
+  expect(leadWithUnseen(items, [], "a")[0].id).toBe("b");
 });
