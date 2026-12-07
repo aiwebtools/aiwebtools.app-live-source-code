@@ -141,7 +141,7 @@ const DesktopMenu = () => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent 
-            className="w-[480px] bg-black shadow-2xl border border-cyan-500/40 max-h-[85vh] overflow-y-scroll z-[110]"
+            className="awt-menu w-[480px] bg-black shadow-2xl border border-cyan-500/40 max-h-[85vh] overflow-y-scroll z-[110]"
             align="end"
             alignOffset={0}
             sideOffset={8}

@@ -4,3 +4,4 @@
 - Keep entry policy in entryExperience and mount optional music independently of routes after the static loader exits; a PIN or player failure must not prevent page loading.
 - Render the Library of Bastians link only through `LibraryOfBastiansButton` and its data file in every menu and the footer (the footer shelf `LibraryOfBastiansShelf` wraps it and lists books from the same data file); one source keeps the destination and Book Writer GPT sponsorship from drifting, and an unset address hides it rather than guessing.
 - Tag most-used bots only through `bot-studio/topUsedBots` (self-refreshing `top_used_bots` table, dated snapshot as fallback); never hand-pick or expose reply counts.
+- Style drop-down menu buttons through the shared `.awt-menu` rules in `styles/components.css` (class on each menu's content); per-button edge/shape overrides make the three device menus drift apart.
