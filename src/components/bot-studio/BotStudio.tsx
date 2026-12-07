@@ -1,3 +1,4 @@
+import { friendlyServiceError } from "@/utils/serviceNotice";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 const SiteMenu = lazy(() => import("@/components/header/DesktopMenu"));
 import { Link, useNavigate } from "react-router-dom";
@@ -130,7 +131,7 @@ export default function BotStudio({ app, threadId, embedded = false, onExit }: {
   const welcome = theme.key === "time-machine" && app.slug === "time-machine-gpt" ? "Great Scott! User, what date would you like to teleport to, & where do you want to go?" : getBotGreeting(app);
 
   useEffect(() => {
-    void loadStudioBots().then(setBots).catch((error) => setNotice(error.message));
+    void loadStudioBots().then(setBots).catch((error) => setNotice(friendlyServiceError(error?.message, "The assistant directory could not load. Please try again.")));
     void loadToolImageMap().then(setImageMap);
   }, []);
   useEffect(() => {
@@ -179,7 +180,7 @@ export default function BotStudio({ app, threadId, embedded = false, onExit }: {
       });
       if (!response.ok || !response.body) {
         const detail = await response.json().catch(() => ({}));
-        throw new Error(detail.error || detail.message || "The assistant is unavailable right now.");
+        throw new Error(friendlyServiceError(detail.error || detail.message, "The assistant is unavailable right now."));
       }
       serverId = response.headers.get("X-Conversation-Id") || serverId;
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = "";
@@ -219,7 +220,7 @@ export default function BotStudio({ app, threadId, embedded = false, onExit }: {
       }
       if (!assistant.trim()) setNotice("The reply ended without an answer. Your message is saved; please try again.");
     } catch (error) {
-      if (!controller.signal.aborted) { const msg = error instanceof Error ? error.message : "The reply could not load."; setNotice(msg); reportFailure("stream_error", msg); }
+      if (!controller.signal.aborted) { const msg = error instanceof Error ? error.message : "The reply could not load."; setNotice(friendlyServiceError(msg, "The reply could not load.")); reportFailure("stream_error", msg); }
     } finally {
       commit({ ...base, serverId, messages: assistant || activities.length ? [...messages, { role: "assistant", content: assistant, usage, activities: activities.map((activity) => activity.state === "input-available" ? { ...activity, state: "output-error", error: "This action was interrupted." } : activity) }] : messages, updatedAt: Date.now() });
       setStreaming(false); abortRef.current = null;

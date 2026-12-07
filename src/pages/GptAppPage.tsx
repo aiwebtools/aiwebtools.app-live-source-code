@@ -1,3 +1,4 @@
+import { friendlyServiceError } from "@/utils/serviceNotice";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
@@ -17,7 +18,7 @@ export default function GptAppPage() {
     let alive = true;
     setLoading(true);
     if (isCustomSlug(slug)) { const found = readCustomBots().find((b) => b.slug === slug); const local = found ? customToStudioBot(found) : readFeaturedFallbackBot(slug); if (local) { setApp(local); setLoading(false); return; } }
-    void loadStudioBots().then((bots) => { if (alive) setApp(bots.find((bot) => bot.slug === slug) || null); }).catch((e) => { if (alive) setError(e.message); }).finally(() => { if (alive) setLoading(false); });
+    void loadStudioBots().then((bots) => { if (alive) setApp(bots.find((bot) => bot.slug === slug) || null); }).catch((e) => { if (alive) setError(friendlyServiceError(e?.message, "This assistant could not load. Please try again.")); }).finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [slug]);
   if (loading) return <div className="flex min-h-screen items-center justify-center bg-background"><Loader2 className="h-6 w-6 animate-spin text-primary" aria-label="Opening assistant" /></div>;

@@ -4,6 +4,7 @@
 - [x] Channel audit 666 Videos / 482 Shorts: five new songs added to the shared music source (763 music, 44 audiobooks, none missing); two podcast episodes (n75wjcYTcJo, kSHw45EXJ84) stay out of music. 49 catalog checks pass.
 - [x] Phone chat room: one-line identity bar, compact two-row tools and shorter message box; checked at 443x695 and 360x640 on the empty room only.
 - [x] Google sign-in shows an in-page notice instead of the raw white error page when the account service is paused.
+- [x] Same rule elsewhere: email sign-in/sign-up, bot replies, bot page/directory loading and account saving now show a plain notice through `serviceNotice.ts` instead of the host's billing text or "Failed to fetch"; Care Bot, services intake and voice/sound studios already showed their own plain wording or a local fallback (code read). Phone send verified at 443px and 360px.
 - [ ] Supabase project is restricted (exceed_egress_quota, HTTP 402 on auth and data): sign-in, bot replies, voices and saved data stay down until Master upgrades the Supabase plan/removes the spend cap or the quota resets. Then find and reduce the largest transfer sources.
 - [ ] Listening check for crackle and a real reply in the phone chat layout: blocked by YouTube bot check and the Supabase restriction.
 

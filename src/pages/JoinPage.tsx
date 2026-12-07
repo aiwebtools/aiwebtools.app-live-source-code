@@ -1,3 +1,4 @@
+import { friendlyServiceError } from "@/utils/serviceNotice";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -71,7 +72,7 @@ const JoinPage = () => {
         navigate(redirectTo, { replace: true });
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      const message = friendlyServiceError(err instanceof Error ? err.message : "", "Something went wrong. Please try again.");
       setErrorMessage(message);
       toast({ title: "We could not do that", description: message, variant: "destructive" });
     } finally {
@@ -98,8 +99,9 @@ const JoinPage = () => {
       options: { redirectTo: `${window.location.origin}${redirectTo}` },
     });
     if (error) {
-      setErrorMessage(error.message);
-      toast({ title: "Google sign-in unavailable", description: error.message, variant: "destructive" });
+      const message = friendlyServiceError(error.message, "Google sign-in could not connect. Please try again.");
+      setErrorMessage(message);
+      toast({ title: "Google sign-in unavailable", description: message, variant: "destructive" });
       setBusy(false);
     }
     } catch {

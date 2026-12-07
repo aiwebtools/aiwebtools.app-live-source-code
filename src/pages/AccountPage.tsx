@@ -1,3 +1,4 @@
+import { friendlyServiceError } from "@/utils/serviceNotice";
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
@@ -118,7 +119,7 @@ const AccountPage = () => {
     setSaving(false);
     toast(
       error
-        ? { title: "Could not save", description: error.message, variant: "destructive" }
+        ? { title: "Could not save", description: friendlyServiceError(error.message, "Please try again."), variant: "destructive" }
         : { title: "Saved", description: "Your preferences are updated." },
     );
   };

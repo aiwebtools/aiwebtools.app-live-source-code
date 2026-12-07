@@ -1,3 +1,4 @@
+import { friendlyServiceError } from "@/utils/serviceNotice";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bot, ChevronDown, RotateCw, Search, Wand2 } from "lucide-react";
@@ -25,7 +26,7 @@ export default function BotSuiteMenuSection({ onNavigate, gptsOnly = false, full
     void loadStudioBots().then((loaded) => {
       if (alive) { setBots(loaded); setError(""); }
     }).catch((e: unknown) => {
-      if (alive) setError(e instanceof Error ? e.message : "The assistant directory could not load. Please try again.");
+      if (alive) setError(friendlyServiceError(e instanceof Error ? e.message : "", "The assistant directory could not load. Please try again."));
     });
     return () => { alive = false; };
   }, [open, bots, retry]);
