@@ -1023,6 +1023,13 @@ export type Database = {
         Args: { p_guest_key: string; p_limit: number; p_user_id: string }
         Returns: number
       }
+      top_used_bots: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          slug: string
+          usage_rank: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"
