@@ -50,7 +50,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden pt-32 md:pt-36 lg:pt-40" style={{ contain: 'layout style' }}>
+    <section className="relative flex items-start justify-center text-center px-4 overflow-hidden pt-0 pb-10" style={{ contain: 'layout style' }}>
       {/* Animated background elements - lighter blur for better perf */}
       {animationsReady && (
         <div className="absolute inset-0 overflow-hidden" style={{ willChange: 'auto' }}>
