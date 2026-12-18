@@ -1,3 +1,4 @@
+import { MTVAI_SCRUBBED_IDS } from "./mtvaiScrubbedUploads";
 // Public channel title audit December 6, 2026. Preserve source records; these are speech, demos, ads or commentary, not songs.
 export const MTVAI_NON_MUSIC_UPLOADS = {
   "G5cvt2PrS14": "“You Chose the Choices” — A Spoken Dialogue on Free Will and Power",
@@ -99,4 +100,4 @@ export const MTVAI_NON_MUSIC_UPLOADS = {
   "-QIxYSlcRWM": "StageMaster AI Suite For The Preforming Arts - By AiWebTools.Ai",
   "eHInYKxyKm4": "Fitness Trainer AI by AiWebTools.Ai"
 } as const;
-export const MTVAI_NON_MUSIC_IDS = new Set<string>(Object.keys(MTVAI_NON_MUSIC_UPLOADS));
+export const MTVAI_NON_MUSIC_IDS = new Set<string>([...Object.keys(MTVAI_NON_MUSIC_UPLOADS), ...MTVAI_SCRUBBED_IDS]);
