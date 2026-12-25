@@ -30,7 +30,7 @@ import { GlobalEmailSignupHost } from "@/components/JoinEmailListButton";
 // Eager load only the disclaimer gate; lazy-load heavy app routes to avoid black-screen startup
 import DisclaimerGate from "./pages/DisclaimerGate";
 import InAppNavigateListener from "./components/InAppNavigateListener";
-import AngelNumberGate from "./components/AngelNumberGate";
+import AccessGate from "./components/access-gate/AccessGate";
 import EntryMusicOpening from "./components/EntryMusicOpening";
 import pandoraPanel from "@/assets/pandora-gate-panel.jpg";
 import MusicTheaterRoute from "./components/MusicTheaterRoute";
@@ -657,7 +657,7 @@ function App() {
               <TooltipProvider>
                 <Toaster />
                 <BrowserRouter future={{ v7_startTransition: true }}>
-                  <AngelNumberGate>
+                  <AccessGate>
                   <InAppNavigateListener />
                   <AnimatedRoutes />
                   <EntryMusicOpening />
@@ -666,7 +666,7 @@ function App() {
                   <ConfirmSubscriptionHandler />
                   <DownloadCenterDialog />
                   <GlobalEmailSignupHost />
-                  </AngelNumberGate>
+                  </AccessGate>
                 </BrowserRouter>
               </TooltipProvider>
             </VideoManagerProvider>

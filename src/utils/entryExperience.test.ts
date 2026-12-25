@@ -1,7 +1,7 @@
 // @ts-ignore Bun regression runtime
 import { expect, test } from 'bun:test';
 import { ACCESS_GATE_ENABLED, shouldShowOpening } from './entryExperience';
-test('initial entry requires the restored 1111 Angel Gate', () => {
+test('initial entry requires the access gate', () => {
   expect(ACCESS_GATE_ENABLED).toBe(true);
 });
 test('music opens once per homepage session, not on deep links or subsequent navigation', () => {

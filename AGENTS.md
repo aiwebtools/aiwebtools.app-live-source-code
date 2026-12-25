@@ -18,7 +18,7 @@
 - Keep official social identities and verified audience snapshots in one catalog; share the Socials destination across device menus and leave unavailable counts unknown.
 - Use subject metadata, not themes; lazy-load unpublished survival brains only in the existing builder.
 
-- Wrap routes once with the persistent browser unlock gate; retain deep links and explicit legal consent, without chained welcome or music entry dialogs.
+- Wrap routes once with the access gate; the `access-gate` function alone checks the code (secret, attempt-limited) and signs an expiring pass the browser verifies with the public key, so the code never ships and stored flags cannot unlock. Retain deep links and legal consent, without chained welcome dialogs.
 - Surfaces outside the router use the shared in-app navigate listener to preserve single-page navigation.
 
 - Schedule automatic promotional dialogs through the shared session-wide scheduler so navigation and competing pop-ups cannot bypass the cooldown.
