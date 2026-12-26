@@ -730,25 +730,6 @@ export type Database = {
         }
         Relationships: []
       }
-      sign_in_attempts: {
-        Row: {
-          attempts: number
-          key: string
-          window_start: string
-        }
-        ComputedFields: never
-        Insert: {
-          attempts: number
-          key: string
-          window_start?: string
-        }
-        Update: {
-          attempts?: number
-          key?: string
-          window_start?: string
-        }
-        Relationships: []
-      }
       site_events: {
         Row: {
           bot_slug: string | null
@@ -1097,11 +1078,6 @@ export type Database = {
       reserve_gpt_free_run: {
         Args: { p_guest_key: string; p_limit: number; p_user_id: string }
         Returns: number
-      }
-      return_sign_in_attempt: { Args: { _key: string }; Returns: undefined }
-      take_sign_in_attempt: {
-        Args: { _key: string; _limit: number; _window: string }
-        Returns: boolean
       }
     }
     Enums: {

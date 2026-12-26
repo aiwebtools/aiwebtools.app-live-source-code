@@ -32,6 +32,3 @@ verify_jwt = false
 
 [functions.submit-community-app]
 verify_jwt = false
-
-[functions.access-gate]
-verify_jwt = false

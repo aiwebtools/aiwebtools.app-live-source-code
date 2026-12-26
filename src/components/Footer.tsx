@@ -17,8 +17,6 @@ import brandVideo from "@/assets/videos/aiwebtools_awakening_brand.mp4.asset.jso
 import { Link } from "react-router-dom";
 import { OFFICIAL_SOCIAL_ACCOUNTS, orderSocialAccounts } from "@/data/officialSocialAccounts";
 import LibraryOfBastiansShelf from "@/components/LibraryOfBastiansShelf";
-import { ACCESS_GATE_ENABLED } from "@/utils/entryExperience";
-import { lockGate } from "@/utils/gateAccess";
 import { FEATURED_LINKS } from "@/data/featuredLinks";
 import MtvaiYouTubeLink from "@/components/MtvaiYouTubeLink";
 import { Button } from "@/components/ui/button";
@@ -220,8 +218,7 @@ Best regards,
           </div>
         </section>
         <LibraryOfBastiansShelf />
-        <p className="mb-2 text-center text-sm text-muted-foreground">{COMPANY_IDENTITY.disclosure}</p>
-        {ACCESS_GATE_ENABLED && <p className="mb-5 text-center"><button type="button" onClick={lockGate} className="min-h-[44px] px-3 text-xs text-muted-foreground underline underline-offset-4 hover:text-primary">Re-lock access gate on this device</button></p>}
+        <p className="mb-5 text-center text-sm text-muted-foreground">{COMPANY_IDENTITY.disclosure}</p>
         <FooterBottom handleExternalLink={handleExternalLink} />
 
         {/* ⚡ Use AI For Good — Human Bill of Rights call-to-conscience ⚡ */}
